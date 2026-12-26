@@ -24,7 +24,7 @@
   function count(params) {
     const url = 'https://' + site + '.goatcounter.com/count?' + new URLSearchParams(params);
     fetch(url, {
-      mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer',
+      mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer',
       keepalive: true, cache: 'no-store', redirect: 'error'
     }).catch(() => {}); // A blocked counter must never interrupt navigation.
   }
