@@ -1,10 +1,12 @@
 # MacLaunchpad
 
-[English](README.md) · **简体中文**　 / 　[下载](https://github.com/JonsonYuyi/MacLaunchpad/releases) · [安装指南](INSTALL.txt) · [更新记录](CHANGELOG.md)
+[English](README.md) · **简体中文**　 / 　[项目首页](https://jonsonyuyi.github.io/MacLaunchpad/) · [下载 Mac 版（M 系列）](https://github.com/JonsonYuyi/MacLaunchpad/releases) · [安装指南](INSTALL.txt) · [更新记录](CHANGELOG.md)
 
 从 Dock 点开，双指轻扫翻页，凭记忆找到常用的应用。MacLaunchpad 用 Swift 和 AppKit 重现了经典启动台的操作方式，也能在旧系统布局仍可读取时，把你排好的页面和文件夹一起带过来。
 
-**Apple 芯片 · macOS 15 起 · 简体中文和英文 · GPL-3.0-only**
+**macOS 15 起 · Apple 芯片（M 系列） · 简体中文和英文 · GPL-3.0-only**
+
+暂不支持 Intel Mac。
 
 ![示例首页，有两页应用、居中的搜索框和第一行的 Studio 文件夹](docs/images/home.png)
 

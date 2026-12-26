@@ -1,10 +1,12 @@
 # MacLaunchpad
 
-**English** · [简体中文](README.zh-CN.md)　 / 　[Download](https://github.com/JonsonYuyi/MacLaunchpad/releases) · [Install](INSTALL.txt) · [Changelog](CHANGELOG.md)
+**English** · [简体中文](README.zh-CN.md)　 / 　[Website](https://jonsonyuyi.github.io/MacLaunchpad/index.en.html) · [Download for Mac (M-series)](https://github.com/JonsonYuyi/MacLaunchpad/releases) · [Install](INSTALL.txt) · [Changelog](CHANGELOG.md)
 
 Open the Dock icon, swipe to the page you remember and launch an app. MacLaunchpad brings the classic grid back to macOS with Swift and AppKit. If your old Launchpad database is still readable, it can bring your folders and page order along too.
 
-**Apple silicon · macOS 15+ · English & Simplified Chinese · GPL-3.0-only**
+**macOS 15+ · Apple silicon (M-series) · English & Simplified Chinese · GPL-3.0-only**
+
+Intel Macs are not currently supported.
 
 ![MacLaunchpad showing the first of two pages, with Studio at the top right](docs/images/home-en.png)
 
