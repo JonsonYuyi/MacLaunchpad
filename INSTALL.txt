@@ -1,0 +1,83 @@
+MacLaunchpad 0.2.13    |    安装指南    ·    Installation
+Apple 芯片 Mac，macOS 15 或更高版本。支持简体中文和英文。
+Apple silicon, macOS 15 or later. English and Simplified Chinese.
+
+简体中文
+──────────────────────────────────────────────
+本版免费。请从项目的 Releases 页面下载磁盘映像和 SHA256SUMS.txt。
+https://github.com/JonsonYuyi/MacLaunchpad/releases
+
+首次打开前
+  本版只做了本地临时签名（ad hoc），没有 Apple Developer ID 签名，
+  也没有经过 Apple 公证。macOS 可能提示无法验证开发者，或无法确认
+  应用是否包含恶意软件。请先确认下载来源和文件完整性。
+
+  如果文件在下载目录，在「终端」依次执行下面两行。
+
+    cd ~/Downloads
+    shasum -a 256 MacLaunchpad-0.2.13-arm64.dmg
+
+  将结果与该版本 SHA256SUMS.txt 中 .dmg 对应的 64 位十六进制值逐位
+  比对。校验值只能帮助确认文件是否一致，不能证明来源可信或程序安全。
+  如果文件被改动、提示已损坏或检测到恶意软件，请停止安装。
+
+安装
+  1. 打开磁盘映像。把 MacLaunchpad.app 拖到旁边的 Applications
+     （应用程序）文件夹。推出磁盘映像。
+  2. 在访达的「应用程序」中双击 MacLaunchpad。若仅因开发者身份或
+     公证无法验证而被阻止，且你已确认来源可信、文件未经改动，可前往
+     「系统设置 → 隐私与安全性」，向下滚动，找到 MacLaunchpad 旁的
+     「仍要打开」，再次确认。无需关闭系统安全功能。拿不准时请取消。
+     Apple 官方说明见 https://support.apple.com/zh-cn/102445
+  3. 把「应用程序」中的 MacLaunchpad 拖入 Dock。首次打开会尝试只读
+     导入旧版启动台布局。找不到旧数据库时，会扫描已安装的应用。
+     右键空白处，选「语言 → English」即可切换英文。
+     选「Language → 简体中文」可切回中文。默认跟随系统。
+  4. 按 Esc 收起，按 ⌘Q 完全退出。右键空白处可以导入或导出布局，
+     也可以开启四指手势。默认关闭手势。请不要公开你的布局备份。
+
+随附的 -source.zip 是本版的源码。自行编译请看压缩包中的 README.zh-CN.md。
+许可全文见 LICENSE。问题反馈请勿附带私人布局或未打码的桌面截图。
+
+English
+──────────────────────────────────────────────
+Get the disk image and SHA256SUMS.txt from the project's free releases.
+https://github.com/JonsonYuyi/MacLaunchpad/releases
+
+Before opening
+  The app is ad hoc signed. It has no Apple Developer ID signature and is
+  not notarized by Apple. macOS may be unable to verify the developer or
+  check the app for malicious software. Check the source of the download
+  and the integrity of the file before you decide to open it.
+
+  If the disk image is in Downloads, run these two lines in Terminal.
+
+    cd ~/Downloads
+    shasum -a 256 MacLaunchpad-0.2.13-arm64.dmg
+
+  Compare all 64 hex digits with the .dmg entry in SHA256SUMS.txt from
+  the same release. A match checks file consistency. It does not prove
+  authorship or safety. Stop if the hash differs, the file is damaged,
+  or macOS reports malware.
+
+Install
+  1. Open the disk image, drag MacLaunchpad.app onto Applications and
+     eject the image.
+  2. Open MacLaunchpad from Applications. If macOS blocks it solely
+     because the developer or notarization cannot be verified, proceed
+     only if you trust the source and know the file hasn't been altered.
+     Go to System Settings → Privacy & Security, scroll to MacLaunchpad,
+     choose Open Anyway and confirm. Keep system protections enabled.
+     If you are unsure, cancel. See Apple's instructions at
+     https://support.apple.com/en-us/102445
+  3. Drag the installed app from Applications to the Dock. On first run
+     it tries to read the old Launchpad layout. If unavailable it builds
+     a new grid from installed apps.
+     To switch languages, right-click empty space and choose Language
+     → English. Choose System Default to follow macOS again.
+  4. Press Esc to dismiss or ⌘Q to quit. Right-click empty space for
+     layout import, export and optional four-finger gestures. Gestures
+     start disabled. Keep layout backups private.
+
+The accompanying -source.zip contains the matching source and build
+instructions in README.md. See LICENSE for the full terms.

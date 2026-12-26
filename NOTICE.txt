@@ -1,0 +1,18 @@
+MacLaunchpad
+Copyright (C) 2026 JonsonYuyi and contributors
+SPDX-License-Identifier: GPL-3.0-only
+
+This program is free software. You may redistribute it and modify it
+under version 3 of the GNU General Public License as published by
+the Free Software Foundation. This program comes without any warranty,
+including any implied warranty of merchantability or fitness for a
+particular purpose. The complete terms are in LICENSE.
+
+Project and corresponding source
+https://github.com/JonsonYuyi/MacLaunchpad
+See the source archive accompanying each binary on its release page.
+
+MacLaunchpad is an independent project. Apple does not sponsor or
+endorse it. The launcher icon is drawn by Tools/Icon.swift. The app
+displays icons from the applications installed on your own Mac.
+All third-party names and marks belong to their respective owners.
