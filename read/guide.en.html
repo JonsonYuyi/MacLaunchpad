@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User Manual · MacLaunchpad</title><link rel="icon" href="../icon.png"><script src="theme.js"></script><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="guide.css"></head>
+<body id="top"><header><a href="../index.en.html"><img alt="" src="../icon.png">Back to home</a><div class="actions"><a class="switch" href="guide.html" hreflang="zh-CN">简体中文</a><div class="appearance" role="group" aria-label="Appearance">
+<button type="button" data-mode="light" title="Light mode" aria-label="Light mode">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5v2.4m0 16.2v2.4M1.5 12h2.4m16.2 0h2.4M4.6 4.6l1.7 1.7m11.4 11.4 1.7 1.7M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>
+</button>
+<button type="button" data-mode="dark" title="Dark mode" aria-label="Dark mode">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.75 14.25A9.15 9.15 0 0 1 9.75 3.25a9 9 0 1 0 11 11Z"/></svg>
+</button>
+</div></div></header>
+<article><h1>MacLaunchpad</h1>
+<p><a href="#files">Download</a> · <a href="install.en.html">Install</a> · <a href="changes.html">Changelog</a></p>
+<p>Open the Dock icon, swipe to the page you remember and launch an app. MacLaunchpad brings the classic grid back to macOS with Swift and AppKit. If your old Launchpad database is still readable, it can bring your folders and page order along too.</p>
+<p><strong>Apple silicon · macOS 15+ · English &amp; Simplified Chinese · GPL-3.0-only</strong></p>
+<p><img src="../images/home-en.png" alt="MacLaunchpad showing the first of two pages, with Studio at the top right"></p>
+<table class="gallery">
+<thead>
+<tr>
+<th align="left">Inside Studio</th>
+<th align="left">Type “Note” to search</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><a href="../images/folder.png"><img src="../images/folder.png" alt="An open folder containing eleven sample apps"></a></td>
+<td align="left"><a href="../images/search.png"><img src="../images/search.png" alt="Three matches, Notes, Notebook and Notepad"></a></td>
+</tr>
+</tbody>
+</table>
+<p>These views use a sample catalog, generated icons and a synthetic background. On your Mac the app shows your installed apps and blurs your desktop picture when a static image is available.</p>
+<h2 id="files">Downloads</h2>
+<div class="downloads">
+<a class="installer" aria-describedby="mac-support" href="https://github.com/JonsonYuyi/MacLaunchpad/releases/download/v0.2.13/MacLaunchpad-0.2.13-arm64.dmg" download>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+Download for Mac (M-series) <small>DMG</small></a>
+<a href="https://github.com/JonsonYuyi/MacLaunchpad/releases/download/v0.2.13/MacLaunchpad-0.2.13-source.zip" download>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+Source code <small>ZIP</small></a>
+</div>
+<p id="mac-support">Intel Macs are not currently supported.</p>
+<h2>Install</h2>
+<ol>
+<li>Follow the <a href="install.en.html">installation guide</a> to verify the DMG, then open it.</li>
+<li>Drag MacLaunchpad to Applications, eject the image and launch the installed copy. Drag it from Applications into your Dock to keep it handy.</li>
+<li>Click empty space or press Esc to dismiss. Press ⌘Q to quit. Open it once after restarting to enable your configured gestures.</li>
+</ol>
+<blockquote>
+<p><strong>macOS may block the first launch.</strong> This build is ad hoc signed. It has no Developer ID signature or Apple notarization. If macOS cannot verify the developer or notarization, proceed only if you trust the source and have verified the file. After attempting to open it, follow <a href="https://support.apple.com/en-us/102445">Apple’s instructions</a> for System Settings → Privacy &amp; Security → Open Anyway. Stop if the checksum differs or macOS reports damage or malware. Keep system protections enabled. You can also <a href="#build-from-source">build from source</a>.</p>
+</blockquote>
+<h2>Choose a language</h2>
+<p>MacLaunchpad follows the macOS language preference by default. Right-click empty space and choose <strong>Language → English</strong> to switch immediately. Select <strong>System Default</strong> to follow macOS again. The app remembers your choice separately from your layout.</p>
+<p>Your existing app and folder names stay as they are. The language of system file dialogs and some system error messages is controlled by macOS.</p>
+<h2>Keep your layout</h2>
+<p><strong>Before upgrading macOS</strong>　Launch the app while the original layout is available. Check your pages and folders, right-click empty space and choose <strong>Export Layout…</strong>. Save the JSON with your Mac backup. It contains the arrangement only, so keep a separate backup of your apps.</p>
+<p><strong>After upgrading</strong>　MacLaunchpad reuses its own saved layout. On a fresh install it tries a read-only import from the old Launchpad database, then falls back to scanning application folders. Use <strong>Import Layout…</strong> to load an exported JSON file. Without a readable database or a backup, the previous folder structure and order cannot be recovered.</p>
+<p><strong>New or missing apps</strong>　Opening the launcher starts a background scan. Choose <strong>Refresh Apps</strong> (⌘R) to refresh or drag an .app from Finder. A dim icon reserves space for a missing app. Right-click to hide it. After reinstalling and refreshing, choose <strong>Restore Hidden Icons</strong> from the background menu.</p>
+<h2>Controls</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Action</th>
+<th align="left">How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Change page</td>
+<td align="left">Swipe with two fingers, scroll, click a page dot or press ⌘← / ⌘→</td>
+</tr>
+<tr>
+<td align="left">Find and launch</td>
+<td align="left">Type a display name or filename in Chinese or English. Select with arrows and press Return</td>
+</tr>
+<tr>
+<td align="left">Organize</td>
+<td align="left">Drag beside an icon to insert, or onto another app to make a folder. Click a folder title to rename it</td>
+</tr>
+<tr>
+<td align="left">Move between pages and folders</td>
+<td align="left">Hold at an edge to turn a page. Drag well outside a folder, then hover over another folder without releasing</td>
+</tr>
+<tr>
+<td align="left">Undo</td>
+<td align="left">Press ⌘Z for up to 40 layout edits per session. Esc cancels an active drag</td>
+</tr>
+<tr>
+<td align="left">Reveal in Finder</td>
+<td align="left">⌘-click an icon or choose <strong>Show in Finder</strong> from its context menu</td>
+</tr>
+</tbody>
+</table>
+<p>To remove an icon from the grid, choose <strong>Hide Icon</strong>. In edit mode, clicking × on an eligible app can prompt you to move the app itself to the Trash. <strong>Layout undo cannot recover a trashed app.</strong></p>
+<h2>Optional four-finger gestures</h2>
+<p>Gestures are off by default. On a MacBook with a built-in trackpad, disable the conflicting Apps or Launchpad gesture under System Settings → Trackpad → More Gestures. Right-click empty space in MacLaunchpad and choose <strong>Four-Finger Gestures</strong>. MacLaunchpad never changes these system preferences.</p>
+<ul>
+<li><strong>Pinch to Open, Keep Show Desktop</strong> keeps macOS Show Desktop enabled. Pinch with your thumb and three fingers to open. Spread inside the launcher to dismiss. Elsewhere the system handles the spread.</li>
+<li><strong>Pinch to Open, Spread to Close</strong> handles both actions in the app. Use this option if you have already disabled the system Show Desktop gesture.</li>
+</ul>
+<p>The first mode briefly compares window IDs and positions to help restore windows moved by macOS. Timing varies with multiple displays and OS updates. If windows stay at the edges, use the system Show Desktop shortcut to restore them. Gestures use undocumented MultitouchSupport and CoreDockSendNotification interfaces, which may change. The Dock works independently.</p>
+<h2>Local data</h2>
+<p>No account, telemetry or network updater. Touch samples and window positions are processed briefly in memory. Layouts are stored under <code>~/Library/Application Support/MacLaunchpad/</code>.</p>
+<ul>
+<li><code>layout.json</code> holds the current layout. Choose <strong>Restore Initial Layout…</strong> to restore the initial snapshot in <code>original.json</code>.</li>
+<li><code>before-import.json</code> holds the last layout before replacement.</li>
+<li>Exported layouts may contain app names, folder names and local paths. Keep them out of public repositories and issue reports.</li>
+</ul>
+<h2 id="build-from-source">Build from source</h2>
+<p>On an Apple silicon Mac with Apple’s Command Line Tools installed, run these commands from the project directory.</p>
+<pre><code class="language-sh">./test.sh
+./build.sh
+</code></pre>
+<p>The build produces <code>dist/MacLaunchpad.app</code>. The deployment target is macOS 15. Individual OS releases may behave differently. There is no Intel build, system App Store progress integration or native uninstall workflow. See <a href="development.html">development notes</a> for tests, demo images and packaging.</p>
+<h2>License and credits</h2>
+<p><a href="license.html">GNU GPL version 3 only</a> (<code>GPL-3.0-only</code>). This project offers free downloads. Paid redistribution is allowed under the GPL, including the applicable source, notice and licensing requirements. See <a href="notice.html">NOTICE</a>.</p>
+<p>MacLaunchpad is an independent project unaffiliated with Apple. Interface references include <a href="https://github.com/zxing258974/Launchpad/tree/main/Sources/CMultitouch">Launchpad’s CMultitouch</a> and <a href="https://github.com/asmvik/yabai/blob/master/src/space_manager.c">yabai’s desktop command</a>. <a href="https://github.com/RoversX/LaunchNext">LaunchNext</a> informed interaction research. The app icon is <a href="icon.html">drawn in Swift</a>.</p>
+</article>
+<footer><a href="../index.en.html">‹ MacLaunchpad 0.2.13</a><a href="#top">Back to top ↑</a></footer></body></html>

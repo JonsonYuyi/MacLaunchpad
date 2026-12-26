@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacLaunchpad 0.2.13</title>
+<link rel="icon" href="icon.png">
+<script src="read/theme.js"></script>
+<link rel="stylesheet" href="read/theme.css">
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:var(--paper);color:var(--text);margin:0}
+main{width:min(1120px,91%);margin:auto;min-height:100svh;display:flex;flex-direction:column;padding:26px 0}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid #508ffa;outline-offset:4px}
+header,.brand,nav,section,.tabset,.dots{display:flex;align-items:center}
+header,section{justify-content:space-between;gap:20px}
+header{border-bottom:1px solid var(--rule);padding-bottom:17px;font-size:14px}
+.brand{gap:10px;font-weight:650;font-size:18px;letter-spacing:-.4px}
+.brand img{width:46px;margin-left:-4px}
+section{flex:1;padding:clamp(20px,5vh,46px) 0;gap:40px}
+aside{flex:1;min-width:0;max-width:350px;container-type:inline-size}
+h1,p,figure{margin:0}
+h1{font-size:clamp(26px,12.4cqi,43px);letter-spacing:-.045em;line-height:1.22;font-weight:720;margin:10px 0 20px}
+p{font-size:clamp(15px,5cqi,17px);text-wrap:pretty}
+p{color:var(--muted);margin:0 0 15px}
+.kicker{color:var(--blue);font-size:13px;letter-spacing:.07em;font-weight:650}
+nav{flex-wrap:wrap;gap:10px;font-size:15px;margin:25px 0 16px}
+nav>*{min-width:88px;text-align:center;font-weight:600;background:var(--panel);padding:9px 16px;border-radius:11px;box-shadow:0 1px 3px #152d4817}
+nav [aria-current="page"]{color:white;background:#1757d7}
+.manual-link{font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.manual-link:hover{text-decoration-thickness:2px}
+small{display:block;font-size:13px;color:var(--muted)}
+figure{width:65%;max-width:719px}
+.screen{position:relative;aspect-ratio:1800/1169;border-radius:17px;overflow:hidden;box-shadow:0 18px 40px -18px #1622476b;background:#17264c}
+.screen{overscroll-behavior-x:contain}
+.slides{display:flex;position:absolute;inset:0;will-change:transform}
+.slides.settling{transition:transform .19s cubic-bezier(.2,.76,.24,1)}
+.slides img{display:block;flex:0 0 100%;width:100%;min-width:0;height:100%;user-select:none;-webkit-user-drag:none}
+.screen button{position:absolute;display:block;border:none;padding:0;cursor:pointer;background:transparent;border-radius:9%;z-index:2}
+.screen button:hover,.screen button:focus-visible{box-shadow:inset 0 0 0 2px #fffb}
+#folder{left:84.5%;top:9%;width:7.6%;height:15%}
+#search{left:43%;width:14%;top:4.6%;height:4.4%}
+#close{inset:0;display:none}
+#close:hover{box-shadow:none}
+#close:focus-visible{border-radius:16px;box-shadow:inset 0 0 0 2px white}
+.tabset{width:fit-content;border-radius:11px;background:var(--controls);padding:4px;margin:0 auto;gap:2px}
+button{cursor:pointer;color:inherit;font:inherit}
+.tabset button{padding:4px 17px;font-size:14px;border:0;background:transparent;border-radius:8px}
+.tabset button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 4px #12204719;font-weight:600}
+.dots{justify-content:center;margin:5px auto}
+.dots button{display:grid;place-items:center;width:20px;height:26px;border:0;background:none;padding:0;border-radius:6px}
+.dots button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.32}
+.dots button:hover::before{opacity:.7}
+.dots button[aria-pressed=true]::before{background:var(--blue);opacity:1}
+#rotation{bottom:10px;right:10px;width:28px;height:28px;border-radius:50%;background:#0a112660;color:white;display:grid;place-items:center;opacity:0;transition:opacity .18s}
+.screen:hover #rotation,#rotation:focus-visible,#rotation.paused{opacity:1}
+#rotation::before{content:"";width:4px;height:10px;border-inline:3px solid}
+#rotation.paused::before{width:0;height:0;border:6px solid transparent;border-right:none;border-left:9px solid;margin-left:2px}
+@media(hover:none){#rotation{opacity:1}}
+@media(max-width:880px){section{display:block;padding:28px 0 0}aside,figure{width:100%;max-width:none}aside{margin-bottom:25px}}
+@media(max-width:520px){main{padding:16px 0 20px}section{padding-top:18px}h1{font-size:min(10.6cqi,38px);margin:6px 0 12px}p{font-size:16px;margin-bottom:10px}nav{margin:15px 0 12px}aside{margin-bottom:18px}.brand{font-size:16px}.brand img{width:38px}header{gap:8px}.tabset button{padding:4px clamp(8px,3.4vw,14px)}}
+@media(prefers-reduced-motion:reduce){.slides.settling{transition:none}}
+.search-detail{position:relative;flex:0 0 100%;height:100%;overflow:hidden;container-type:inline-size}
+/* Use the original demo background and icon tiles with scalable, centered labels. */
+.search-detail img{position:absolute;top:-50%;left:-25%;width:150%;height:150%}
+.search-focus{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:10cqi;color:white;font-weight:500}
+.query{display:flex;align-items:center;width:clamp(142px,43cqi,272px);gap:.48em;padding:0 .55em;border:1px solid #ffffff45;border-radius:6px;background:#ffffff18;font-size:clamp(13px,2.7cqi,18px);height:2em}
+.query svg{width:1em;height:1em;fill:none;stroke:white;stroke-width:2;stroke-linecap:round}
+.query span{margin-left:auto;display:grid;place-items:center;width:1em;height:1em;color:#304977;background:#ffffffb8;font-weight:650;border-radius:50%;line-height:1}
+.matches{display:grid;grid-template-columns:repeat(3,min(26cqi,224px));margin-top:6.5cqi;font-size:clamp(12px,2.7cqi,17px);text-align:center;text-shadow:0 1px 3px #0008}
+.matches span::before{content:"";display:block;width:min(14.56cqi,120px);aspect-ratio:1;margin:1.96cqi auto min(2.4cqi,21px);border-radius:21%;background:url('images/search.png') var(--tile) 12.02% / 1730.77% auto;box-shadow:0 1px 4px #0004}
+.matches span:first-child{--tile:14.505%}
+.matches span:nth-child(2){--tile:26.297%}
+.matches span:last-child{--tile:38.09%}
+.matches span:first-child::before{outline:min(1.85cqi,15px) solid #ffffff38}
+@media(min-width:881px){
+ main{width:min(1380px,93%);padding:clamp(12px,2.4vh,26px) 0}
+ section{gap:clamp(28px,3.5vw,58px);padding:clamp(14px,3vh,34px) 0}
+ aside{flex:0 0 clamp(250px,26vw,360px);max-width:360px}
+ figure{flex:1;min-width:0;max-width:min(960px,max(720px,calc(154svh - 327px)))}
+}
+:lang(en) h1{letter-spacing:-.045em;line-height:1.13}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><img src="icon.png" alt="">MacLaunchpad</div>
+<div class="appearance" role="group" aria-label="外观">
+<button type="button" data-mode="light" title="白天模式" aria-label="白天模式">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5v2.4m0 16.2v2.4M1.5 12h2.4m16.2 0h2.4M4.6 4.6l1.7 1.7m11.4 11.4 1.7 1.7M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>
+</button>
+<button type="button" data-mode="dark" title="夜间模式" aria-label="夜间模式">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.75 14.25A9.15 9.15 0 0 1 9.75 3.25a9 9 0 1 0 11 11Z"/></svg>
+</button>
+</div>
+</header>
+<section>
+<aside>
+<div class="kicker">0.2.13　 /　 APPLE SILICON</div>
+<h1>MacLaunchpad：<br>找回熟悉的启动台</h1>
+<p>延续原版启动台的简洁布局和操作习惯。从 Dock 打开，双指翻页，拖动图标整理文件夹。也可以开启四指捏合，像以前一样唤出启动台。</p>
+<p>免费开源，无需账号。应用布局和文件夹只保存在你的 Mac 上。 <a class="manual-link" href="read/guide.html">详情</a></p>
+<nav aria-label="页面语言"><span aria-current="page" lang="zh-CN">中文</span><a id="language" href="index.en.html" lang="en" hreflang="en">English</a></nav>
+<small>macOS 15 及以上 · 简体中文与英文</small>
+<small>开源许可 · <a href="read/license.html">GPL-3.0-only</a></small>
+</aside>
+<figure>
+<div class="screen">
+<div class="slides">
+<img class="shown" src="images/home.png" alt="应用网格首页">
+<img src="images/folder.png" alt="已展开的 Studio 文件夹" aria-hidden="true">
+<div class="search-detail" aria-hidden="true">
+<img src="images/search.png" alt="输入 Note 后的三项匹配结果">
+<div class="search-focus" aria-hidden="true">
+<div class="query"><svg viewBox="0 0 20 20"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>Note<span>×</span></div>
+<div class="matches"><span>Notes</span><span>Notebook</span><span>Notepad</span></div>
+</div>
+</div>
+</div>
+<button id="folder" aria-label="查看 Studio 文件夹"></button>
+<button id="search" aria-label="查看搜索示例"></button>
+<button id="close" aria-label="回到首页"></button>
+<button id="rotation" data-pause="暂停轮播" data-play="播放轮播" aria-label="暂停轮播"></button>
+</div>
+<div class="dots" role="group" aria-label="演示进度"></div>
+<div class="tabset" role="group" aria-label="切换演示图">
+<button aria-pressed="true">首页</button><button aria-pressed="false">文件夹</button><button aria-pressed="false">搜索</button>
+</div>
+</figure>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const shots=[...document.querySelectorAll('.slides > *')],tabs=[...document.querySelectorAll('.tabset button')];
+const preview=$('.screen'), strip=$('.slides');
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const language=$('#language');
+const scenes=['home','studio','results'];
+const rotation=$('#rotation');
+const dots=tabs.map((tab,i)=>{
+ const dot=document.createElement('button');
+ dot.setAttribute('aria-label',tab.textContent);
+ dot.onclick=()=>show(i);
+ $('.dots').append(dot);
+ return dot;
+});
+let playing=!reduceMotion.matches, timer, wrapTimer;
+let current=0, distance=0, lastWheel=-Infinity, swipe=null, settle, dragBase=0;
+let threshold=44;
+function sizeGesture(){threshold=Math.max(28,Math.min(44,preview.clientWidth*.08))}
+sizeGesture();
+new ResizeObserver(sizeGesture).observe(preview);
+function schedule(){
+ clearTimeout(timer);
+ if(playing&&!document.hidden)timer=setTimeout(()=>show(current+1),3000);
+}
+function setPlaying(value){
+ playing=value;
+ rotation.classList.toggle('paused',!playing);
+ rotation.setAttribute('aria-label',playing?rotation.dataset.pause:rotation.dataset.play);
+ schedule();
+}
+rotation.onclick=()=>setPlaying(!playing);
+reduceMotion.addEventListener('change',()=>setPlaying(!reduceMotion.matches));
+function position(offset=0,tracking=false,page=current){
+ strip.classList.toggle('settling',!tracking&&!document.hidden);
+ strip.style.transform='translate3d(calc('+(-100*page)+'% - '+offset+'px),0,0)';
+}
+// Put the first image just after the last for the forward loop.
+function finishWrap(){
+ if(!wrapTimer)return;
+ clearTimeout(wrapTimer);
+ wrapTimer=undefined;
+ shots[0].style.transform='';
+ position(0,true);
+ strip.getBoundingClientRect();
+}
+function show(index,initial=false){
+ finishWrap();
+ clearTimeout(settle);
+ swipe=null;
+ distance=0;
+ const wrap=!initial&&!document.hidden&&!reduceMotion.matches&&index===shots.length&&current===shots.length-1;
+ current=(index+shots.length)%shots.length;
+ if(wrap){
+  shots[0].style.transform='translateX('+(100*shots.length)+'%)';
+  position(0,false,shots.length);
+  wrapTimer=setTimeout(finishWrap,220);
+ }else{
+  position(0,initial);
+ }
+ language.hash=current?scenes[current]:'';
+ shots.forEach((shot,i)=>{
+  shot.classList.toggle('shown',i===current);
+  shot.setAttribute('aria-hidden',String(i!==current));
+  tabs[i].setAttribute('aria-pressed',String(i===current));
+  dots[i].setAttribute('aria-pressed',String(i===current));
+ });
+ $('#folder').style.display=$('#search').style.display=current?'none':'block';
+ $('#close').style.display=current?'block':'none';
+ schedule();
+}
+// WebKit pauses animation clocks for hidden tabs. Leave a whole frame ready on return.
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){schedule();return;}
+ show(current,true);
+ strip.getAnimations().forEach(animation=>animation.cancel());
+});
+// A single swipe may send hundreds of wheel events. Once a page turns,
+// keep the same gesture latched even if its speed varies or it lasts a while.
+function sameSwipe(dx,now,gap){
+ if(!swipe || gap>=85)return false;
+ const amount=Math.abs(dx);
+ if(Math.sign(dx)!==swipe.step){
+  // Tiny sign changes can occur in the tail. A deliberate reversal is immediate.
+  swipe.reverse+=amount;
+  return swipe.reverse<7;
+ }
+ swipe.reverse=0;
+ // Two distinct flicks can be closer than the full idle interval.
+ const tail=swipe.peak>=18 && swipe.quiet>=2;
+ const separate=swipe.first && swipe.last>=threshold && amount>=Math.max(threshold,swipe.last*.95);
+ if(gap>=52 && (tail || separate))return false;
+ // A new flick can also arrive before the previous inertia stops. Require a
+ // near-stop followed by two rising samples, not just a single noisy spike.
+ if(swipe.rising && amount>=Math.max(14,swipe.last*1.3))return false;
+ swipe.rising=tail && now-swipe.start>=75 && amount>=7 && amount>swipe.last;
+ swipe.quiet=amount<=6?swipe.quiet+1:0;
+ swipe.peak=Math.max(swipe.peak,amount);
+ swipe.first=false;
+ swipe.last=amount;
+ return true;
+}
+// Only horizontal trackpad movement over the picture belongs to the gallery.
+preview.addEventListener('wheel',event=>{
+ if(event.ctrlKey||event.metaKey||Math.abs(event.deltaX)<=Math.abs(event.deltaY))return;
+ event.preventDefault();
+ const now=event.timeStamp||performance.now();
+ const gap=now-lastWheel;
+ lastWheel=now;
+ const unit=event.deltaMode===1?16:event.deltaMode===2?preview.clientWidth:1;
+ const dx=event.deltaX*unit, magnitude=Math.abs(dx), step=Math.sign(dx);
+ if(sameSwipe(dx,now,gap)){
+  // Restart autoplay only after the last event, including the inertia tail.
+  schedule();
+  return;
+ }
+ swipe=null;
+ clearTimeout(timer);
+ clearTimeout(settle);
+ finishWrap();
+ if(gap>=68 || Math.sign(distance)!==step)distance=0;
+ const starting=distance===0;
+ distance+=dx;
+ const target=Math.max(0,Math.min(shots.length-1,current+step));
+ if(Math.abs(distance)>=threshold){
+  show(target);
+  swipe={step,start:now,first:true,last:magnitude,peak:magnitude,quiet:0,reverse:0,rising:false};
+  return;
+ }
+ if(!reduceMotion.matches && target!==current){
+  // Start dragging from the current animation frame, even mid-transition.
+  if(starting){
+   const rect=preview.getBoundingClientRect();
+   dragBase=rect.left-strip.getBoundingClientRect().left-current*rect.width;
+  }
+  position(dragBase+distance,true);
+ }
+ settle=setTimeout(()=>{distance=0;position();schedule()},68);
+},{passive:false});
+setPlaying(playing);
+show(Math.max(0,scenes.indexOf(location.hash.slice(1))),true);
+tabs.forEach((tab,i)=>tab.onclick=()=>show(i));
+$('#folder').onclick=()=>show(1);
+$('#search').onclick=()=>show(2);
+$('#close').onclick=()=>show(0);
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='ArrowRight')show(current+1);
+ if(e.key==='ArrowLeft')show(current-1);
+ if(e.key==='Escape')show(0);
+});
+</script>
+</body>
+</html>

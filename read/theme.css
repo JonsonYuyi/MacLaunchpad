@@ -1,0 +1,17 @@
+:root {
+  color-scheme:light;
+  --paper:#f5f6fa; --panel:#fff; --text:#161d31; --muted:#536078; --rule:#dae0eb;
+  --blue:#1855c9; --controls:#e3e7f0; --warn:#fff6e6; --edge:#dfa241;
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --paper:#121621; --panel:#1f2532; --text:#f4f6fc; --muted:#bbcae2; --rule:#353c4c;
+  --blue:#91bcff; --controls:#30384e; --warn:#393025; --edge:#eebc65;
+}
+.appearance{display:flex;flex:none;align-items:center;gap:2px;padding:3px;border-radius:22px;background:var(--controls)}
+.appearance button{cursor:pointer;display:grid;place-items:center;border:0;border-radius:18px;color:var(--muted);background:transparent;width:39px;height:32px;padding:0}
+.appearance svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.appearance button:hover{color:var(--text)}
+.appearance button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.appearance button[aria-pressed=true]{color:var(--blue);background:var(--panel);box-shadow:0 1px 4px #12204720}
+@media(max-width:370px){.appearance button{width:34px;height:30px}}
