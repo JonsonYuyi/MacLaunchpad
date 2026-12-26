@@ -32,7 +32,7 @@ footer{color:var(--muted);padding:18px 4px 35px}.switch{font-weight:600}
 .downloads svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .downloads small{border-left:1px solid var(--rule);padding-left:10px;letter-spacing:.04em;font-size:12px;font-weight:550;color:var(--muted)}
 .downloads .installer small{border-color:#ffffff55;color:#eef5ff}
-@container (max-width:550px){.downloads{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}.downloads a{justify-content:flex-start}.downloads small{margin-left:auto}}
+@container (max-width:760px){.downloads{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}.downloads a{justify-content:flex-start}.downloads small{margin-left:auto}}
 @media(max-width:520px){header,header .actions{gap:10px}header{flex-wrap:wrap}.actions{margin-left:auto}}
 @media(max-width:370px){header{font-size:13px}header,header .actions{gap:7px}}
 @media(max-width:420px){.downloads a{gap:7px;padding:10px 12px;font-size:14px;white-space:normal}.downloads small{padding-left:7px}.downloads svg,.downloads small{flex:none}}
