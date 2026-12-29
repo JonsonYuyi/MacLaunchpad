@@ -10,8 +10,12 @@
   if (!canonical?.startsWith(root)) return;
   const home = canonical === root || canonical === root + 'index.en.html';
   const lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
+  // Keep the shared URL identifiable without a query string or a referrer.
+  const xhsPath = new URL('xhs/', root).pathname;
+  const xhs = home && (location.pathname === xhsPath || location.pathname === xhsPath + 'index.html');
 
   function source() {
+    if (xhs) return 'Xiaohongshu';
     if (home && new URLSearchParams(location.search).get('utm_source') === 'zhihu') {
       return 'Zhihu article';
     }
@@ -30,7 +34,7 @@
   }
 
   function start() {
-    count({p: new URL(canonical).pathname, t: document.title, r: source()});
+    count({p: xhs ? xhsPath : new URL(canonical).pathname, t: document.title, r: source()});
     // Normal visits are session-based. Count each home load and DMG click separately.
     if (home) count({p: 'home-view-' + lang, t: 'Home views (' + lang + ')', e: 1, ns: 1});
     const installer = document.querySelector('.downloads a.installer[download][href$=".dmg"]');
