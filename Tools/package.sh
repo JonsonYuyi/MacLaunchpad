@@ -16,11 +16,12 @@ disk="$work/image"
 mkdir -p "$src"/{Sources,Tests,Tools,docs/images,Resources/{en,zh-Hans}.lproj} "$disk"
 
 # Start from a clean tree. Never bundle a working app, custom icns or user layouts.
+[[ -f "docs/RELEASE-$version.md" ]] || { echo "Missing release notes for $version" >&2; exit 1; }
 files=(.gitignore Info.plist LICENSE NOTICE.txt INSTALL.txt README.md README.zh-CN.md
   CHANGELOG.md build.sh test.sh test-motion.sh
   Sources/*.swift Tests/*.swift Tools/{Icon,Gallery}.swift Tools/{gallery,package,localizations}.sh
   Resources/{en,zh-Hans}.lproj/Localizable.strings
-  docs/DEVELOPMENT.md "docs/RELEASE-$version.md" docs/images/{home,home-en,folder,search}.png)
+  docs/DEVELOPMENT.md docs/RELEASE-*.md docs/images/{home,home-en,folder,search}.png)
 for f in "${files[@]}"; do
   [[ -f "$f" && ! -L "$f" ]] || { echo "Missing source file or symlink: $f" >&2; exit 1; }
   cp -X "$f" "$src/$f"

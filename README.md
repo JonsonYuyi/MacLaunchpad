@@ -53,7 +53,9 @@ To remove an icon from the grid, choose **Hide Icon**. In edit mode, clicking ×
 
 ## Optional four-finger gestures
 
-Gestures are off by default. On a MacBook with a built-in trackpad, disable the conflicting Apps or Launchpad gesture under System Settings → Trackpad → More Gestures. Right-click empty space in MacLaunchpad and choose **Four-Finger Gestures**. MacLaunchpad never changes these system preferences.
+Four-finger gestures are off by default. Disable the conflicting Apps or Launchpad gesture in System Settings → Trackpad → More Gestures. Right-click empty space in MacLaunchpad and choose **Four-Finger Gestures**. MacLaunchpad leaves your system settings unchanged.
+
+**External Trackpad (Beta)** is unchecked by default. To try a Magic Trackpad, select this option first. If gestures are off, confirm to enable **Pinch to Open, Keep Show Desktop**. Reopen the menu after a few seconds. When it shows “Listening to external trackpad”, try pinching and spreading. If it stays on “Waiting for an external trackpad…”, check the connection. Uncheck the option to stop the trial.
 
 - **Pinch to Open, Keep Show Desktop** keeps macOS Show Desktop enabled. Pinch with your thumb and three fingers to open. Spread inside the launcher to dismiss. Elsewhere the system handles the spread.
 - **Pinch to Open, Spread to Close** handles both actions in the app. Use this option if you have already disabled the system Show Desktop gesture.

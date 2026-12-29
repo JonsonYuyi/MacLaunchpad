@@ -45,9 +45,14 @@
 "enable" = "启用";
 "keepDesktop" = "请在「系统设置 → 触控板 → 更多手势」中关闭「App」或旧版的「启动台」，保留「显示桌面」。在启动台内张开只收起启动台，在外面张开仍显示桌面。为判断窗口是否已移开，会临时比较窗口位置，不读取窗口内容。";
 "handleSpread" = "请在「系统设置 → 触控板 → 更多手势」中关闭「App」（旧版为「启动台」）和「显示桌面」。";
-"gesturePrivacy" = "MacLaunchpad 不会更改系统设置。启用后，运行期间会在本机读取内建触控板的触点来识别手势，不保存或上传。按 ⌘Q 退出后手势停止。";
+"externalTrackpad" = "外接触控板（内测版）";
+"externalStart" = "将启用「捏合打开，保留显示桌面」，并尝试连接一块外接触控板。";
+"externalListening" = "正在监听外接触控板";
+"externalWaiting" = "等待外接触控板连接…";
+"externalUnavailable" = "当前系统无法识别外接触控板。";
+"gesturePrivacy" = "MacLaunchpad 不会更改系统设置。手势开启时，只在本机处理触点，不保存或上传。按 ⌘Q 退出后手势停止。";
 "unavailable" = "四指手势不可用";
-"noTrackpad" = "无法连接内建触控板，手势已关闭。你仍可以使用 Dock 打开 MacLaunchpad。";
+"noTrackpad" = "无法连接内建触控板。如使用外接触控板，请先勾选「四指手势 → 外接触控板（内测版）」。仍可从 Dock 打开 MacLaunchpad。";
 "cancel" = "取消";
 "load" = "载入";
 "cannotSave" = "无法保存布局";

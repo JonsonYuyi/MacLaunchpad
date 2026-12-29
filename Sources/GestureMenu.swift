@@ -4,6 +4,7 @@ import AppKit
 enum GestureMode: Int, CaseIterable {
     case off, open, openAndClose
     static let key = "fourFingerGestureMode"
+    static let externalKey = "fourFingerExternalTrackpad"
 
     var title: String {
         switch self {
@@ -14,7 +15,7 @@ enum GestureMode: Int, CaseIterable {
     }
 }
 
-extension Delegate {
+extension Delegate: NSMenuDelegate {
     private var gesturesAllowed: Bool {
         gestureMode != .off && !sleeping && !displayAsleep && !sessionInactive
     }
@@ -28,8 +29,44 @@ extension Delegate {
             item.tag = mode.rawValue
             item.state = gestureMode == mode ? .on : .off
         }
+        choices.addItem(.separator())
+        let beta = choices.addItem(withTitle: L10n.externalTrackpad.text,
+                                   action: #selector(toggleExternalTrackpad), keyEquivalent: "")
+        beta.target = self
+        beta.state = externalTrackpad ? .on : .off
+        if externalTrackpad {
+            let status = choices.addItem(withTitle: externalStatus, action: nil, keyEquivalent: "")
+            status.isEnabled = false
+            choices.delegate = self
+        }
         parent.submenu = choices
         return parent
+    }
+
+    private var externalStatus: String {
+        trackpad?.hasExternal == true ? L10n.externalListening.text : L10n.externalWaiting.text
+    }
+
+    func menuWillOpen(_ menu: NSMenu) {
+        menu.items.last?.title = externalStatus
+    }
+
+    @objc private func toggleExternalTrackpad() {
+        if externalTrackpad {
+            setGestureMode(trackpad?.hasBuiltIn == true ? gestureMode : .off, external: false)
+            return
+        }
+        guard TrackpadInput.canIdentifyExternal else {
+            board.tell(L10n.unavailable.text, L10n.externalUnavailable.text)
+            return
+        }
+        let mode = gestureMode == .off ? GestureMode.open : gestureMode
+        if gestureMode == .off {
+            let explanation = [L10n.externalStart.text, L10n.keepDesktop.text, L10n.gesturePrivacy.text]
+                .joined(separator: "\n\n")
+            guard board.tell(L10n.enableGestures.text, explanation, confirm: L10n.enable.text) else { return }
+        }
+        setGestureMode(mode, external: true)
     }
 
     @objc private func selectGestureMode(_ item: NSMenuItem) {
@@ -42,14 +79,18 @@ extension Delegate {
         setGestureMode(mode)
     }
 
-    private func setGestureMode(_ mode: GestureMode) {
+    private func setGestureMode(_ mode: GestureMode, external: Bool? = nil) {
         cancelDesktopReturn()
         gestureMode = mode
-        if mode == .off { stopGestures() }
-        else if !startGestures() {
+        externalTrackpad = mode != .off && (external ?? externalTrackpad)
+        if mode == .off {
+            stopGestures()
+        } else if !startGestures() {
             gestureMode = .off
+            externalTrackpad = false
             board.tell(L10n.unavailable.text, L10n.noTrackpad.text)
         }
+        UserDefaults.standard.set(externalTrackpad, forKey: GestureMode.externalKey)
         UserDefaults.standard.set(gestureMode.rawValue, forKey: GestureMode.key)
         NSApp.mainMenu?.items.first(where: { $0.identifier == Board.layoutMenuID })?.submenu = board.layoutMenu()
     }
@@ -62,7 +103,8 @@ extension Delegate {
             center.addObserver(self, selector: #selector(gestureSessionChanged(_:)), name: name, object: nil)
         }
         if let mode = GestureMode(rawValue: UserDefaults.standard.integer(forKey: GestureMode.key)), mode != .off {
-            setGestureMode(mode)
+            let external = UserDefaults.standard.bool(forKey: GestureMode.externalKey)
+            setGestureMode(mode, external: external && TrackpadInput.canIdentifyExternal)
         }
     }
 
@@ -84,8 +126,12 @@ extension Delegate {
     @discardableResult
     func startGestures() -> Bool {
         guard gesturesAllowed else { return false }
-        if trackpad == nil {
-            trackpad = TrackpadInput { [weak self] event in self?.trackpadEvent(event) }
+        if let trackpad {
+            trackpad.setExternal(externalTrackpad)
+        } else {
+            trackpad = TrackpadInput(includeExternal: externalTrackpad) { [weak self] event in
+                self?.trackpadEvent(event)
+            }
         }
         return trackpad != nil
     }

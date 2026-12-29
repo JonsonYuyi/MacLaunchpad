@@ -1,4 +1,4 @@
-MacLaunchpad 0.2.13    |    安装指南    ·    Installation
+MacLaunchpad 0.2.14    |    安装指南    ·    Installation
 Apple 芯片 Mac，macOS 15 或更高版本。支持简体中文和英文。
 Apple silicon, macOS 15 or later. English and Simplified Chinese.
 
@@ -15,7 +15,7 @@ https://github.com/JonsonYuyi/MacLaunchpad/releases
   如果文件在下载目录，在「终端」依次执行下面两行。
 
     cd ~/Downloads
-    shasum -a 256 MacLaunchpad-0.2.13-arm64.dmg
+    shasum -a 256 MacLaunchpad-0.2.14-arm64.dmg
 
   将结果与该版本 SHA256SUMS.txt 中 .dmg 对应的 64 位十六进制值逐位
   比对。校验值只能帮助确认文件是否一致，不能证明来源可信或程序安全。
@@ -35,6 +35,7 @@ https://github.com/JonsonYuyi/MacLaunchpad/releases
      选「Language → 简体中文」可切回中文。默认跟随系统。
   4. 按 Esc 收起，按 ⌘Q 完全退出。右键空白处可以导入或导出布局，
      也可以开启四指手势。默认关闭手势。请不要公开你的布局备份。
+     试用 Magic Trackpad 时，在「四指手势」中勾选「外接触控板（内测版）」。
 
 随附的 -source.zip 是本版的源码。自行编译请看压缩包中的 README.zh-CN.md。
 许可全文见 LICENSE。问题反馈请勿附带私人布局或未打码的桌面截图。
@@ -53,7 +54,7 @@ Before opening
   If the disk image is in Downloads, run these two lines in Terminal.
 
     cd ~/Downloads
-    shasum -a 256 MacLaunchpad-0.2.13-arm64.dmg
+    shasum -a 256 MacLaunchpad-0.2.14-arm64.dmg
 
   Compare all 64 hex digits with the .dmg entry in SHA256SUMS.txt from
   the same release. A match checks file consistency. It does not prove
@@ -78,6 +79,8 @@ Install
   4. Press Esc to dismiss or ⌘Q to quit. Right-click empty space for
      layout import, export and optional four-finger gestures. Gestures
      start disabled. Keep layout backups private.
+     To try a Magic Trackpad, choose Four-Finger Gestures →
+     External Trackpad (Beta).
 
 The accompanying -source.zip contains the matching source and build
 instructions in README.md. See LICENSE for the full terms.

@@ -32,6 +32,7 @@ final class Delegate: NSObject, NSApplicationDelegate {
     var lastShow = TimeInterval.zero
     var preview: URL?
     var gestureMode = GestureMode.off
+    var externalTrackpad = false
     var trackpad: TrackpadInput?
     var desktopReturn: DesktopReturn?
     var restoringDesktop = false

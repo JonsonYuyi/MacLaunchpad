@@ -45,9 +45,14 @@
 "enable" = "Enable";
 "keepDesktop" = "In System Settings → Trackpad → More Gestures, turn off Apps (Launchpad on older systems). Leave Show Desktop on. Spread to close MacLaunchpad. In other apps, spreading still shows the desktop. MacLaunchpad briefly compares window positions without reading window contents.";
 "handleSpread" = "In System Settings → Trackpad → More Gestures, turn off Apps (Launchpad on older systems) and Show Desktop.";
-"gesturePrivacy" = "MacLaunchpad leaves your settings unchanged. While running, it processes built-in trackpad touches locally without saving or uploading them. Quit with ⌘Q to stop gestures.";
+"externalTrackpad" = "External Trackpad (Beta)";
+"externalStart" = "This enables “Pinch to Open, Keep Show Desktop” and tries to connect to one external trackpad.";
+"externalListening" = "Listening to external trackpad";
+"externalWaiting" = "Waiting for an external trackpad…";
+"externalUnavailable" = "MacLaunchpad can’t identify external trackpads on this system.";
+"gesturePrivacy" = "MacLaunchpad leaves your settings unchanged. Touches are processed locally while gestures are on and are never saved or uploaded. Quit with ⌘Q to stop gestures.";
 "unavailable" = "Four-Finger Gestures Unavailable";
-"noTrackpad" = "MacLaunchpad couldn’t connect to the built-in trackpad. Gestures are off. You can still open MacLaunchpad from the Dock.";
+"noTrackpad" = "No built-in trackpad detected. For an external trackpad, select Four-Finger Gestures → External Trackpad (Beta) first. You can still open MacLaunchpad from the Dock.";
 "cancel" = "Cancel";
 "load" = "Load";
 "cannotSave" = "Couldn’t Save Layout";

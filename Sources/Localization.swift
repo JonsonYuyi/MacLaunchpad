@@ -91,6 +91,11 @@ enum L10n: String, CaseIterable {
     case enable
     case keepDesktop
     case handleSpread
+    case externalTrackpad
+    case externalStart
+    case externalListening
+    case externalWaiting
+    case externalUnavailable
     case gesturePrivacy
     case unavailable
     case noTrackpad

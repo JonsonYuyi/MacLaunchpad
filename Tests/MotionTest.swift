@@ -194,7 +194,14 @@ func checkAnimation(_ delegate: Delegate) {
         waitUntil("pinch from hidden app", inFront) {
             after(0.35) {
                 let menu = board.layoutMenu().item(withTitle: L10n.gestures.text)?.submenu
-                check(menu?.items.count == 3 && menu?.item(withTitle: GestureMode.open.title)?.state == .on, "gesture selection")
+                check(menu?.item(withTitle: GestureMode.open.title)?.state == .on, "gesture selection")
+                let beta = menu?.item(withTitle: L10n.externalTrackpad.text)
+                check(beta?.state == .off && beta?.action != nil && beta?.target === delegate, "external beta default")
+                delegate.externalTrackpad = true
+                let enabled = delegate.gestureMenu().submenu
+                check(enabled?.item(withTitle: L10n.externalTrackpad.text)?.state == .on &&
+                      enabled?.items.last?.title == L10n.externalWaiting.text, "external beta waiting")
+                delegate.externalTrackpad = false
                 let current = delegate.transitionID
                 delegate.handleGesture(.pinch)
                 delegate.trackpadEvent(.began)

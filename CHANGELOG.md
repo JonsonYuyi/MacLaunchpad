@@ -1,5 +1,10 @@
 # MacLaunchpad · 更新记录
 
+## 0.2.14
+
+- Added **External Trackpad (Beta)** under **Four-Finger Gestures**. It is off by default, works independently of the built-in sensor and retries after disconnection.
+- 「四指手势」新增「外接触控板（内测版）」，默认关闭。勾选后可尝试使用一块外接触控板，断开后会自动重试连接。内建触控板的手势设置保持不变。
+
 ## 0.2.13
 
 - The installed icon now has nine larger tiles on a transparent canvas. This avoids a second frame on macOS 27. The website retains its original silver background.

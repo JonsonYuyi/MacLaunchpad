@@ -85,6 +85,7 @@ func checkFourFingerGestures() {
     frame(0.8, at: 2.45, state: 5)
     precondition(events == [.began, .ended, .began, .ended])
     print("PASS synthetic trackpad frames, passive contacts and release")
+    checkTrackpadConnections()
     checkDesktopReturn()
 }
 
@@ -129,4 +130,91 @@ private func checkDesktopReturn() {
     let dual = DesktopSnapshot(screens: [screen, screen.offsetBy(dx: 1800, dy: 0)], windows: snapshot(1788).windows)
     precondition(!dual.desktopExposed && DesktopReturn(before: normal).step(dual, elapsed: 0.1) == .finish)
     print("PASS Show Desktop, single restore, short spread, partial motion, changed windows and displays")
+}
+
+private func checkTrackpadConnections() {
+    final class FakePad: TrackpadConnection {
+        var connected = true
+        var stopped = false
+        let emit: (TrackpadEvent) -> Void
+        init(_ emit: @escaping (TrackpadEvent) -> Void) { self.emit = emit }
+        func stop() { stopped = true }
+    }
+
+    precondition(TrackpadKind.acceptsExternal(family: 128, width: 0, height: 0))
+    precondition(TrackpadKind.acceptsExternal(family: 130, width: 0, height: 0))
+    precondition(TrackpadKind.acceptsExternal(family: nil, width: 12480, height: 7680))
+    precondition(!TrackpadKind.acceptsExternal(family: 112, width: 12480, height: 7680))
+    precondition(!TrackpadKind.acceptsExternal(family: nil, width: 0, height: 0))
+    precondition(!TrackpadKind.acceptsExternal(family: 999, width: 3000, height: 3000))
+
+    var builtIn: FakePad?, external: FakePad?
+    var laptop = true, pluggedIn = false, attempts = 0
+    var events: [TrackpadEvent] = []
+    let connect: TrackpadInput.Connect = { kind, emit in
+        switch kind {
+        case .builtIn:
+            builtIn = laptop ? FakePad(emit) : nil
+            return builtIn
+        case .external:
+            attempts += 1
+            external = pluggedIn ? FakePad(emit) : nil
+            return external
+        }
+    }
+    let input = TrackpadInput(includeExternal: false, connect: connect) { events.append($0) }!
+    input.refreshExternal()
+    precondition(input.hasBuiltIn && !input.hasExternal && attempts == 0)
+    input.setExternal(true)
+    precondition(!input.hasExternal && attempts == 1)
+    pluggedIn = true
+    input.refreshExternal()
+    input.refreshExternal()
+    precondition(input.hasExternal && attempts == 2)
+    let old = external!
+    builtIn!.emit(.began)
+    old.emit(.began)
+    old.emit(.recognized(.pinch))
+    old.emit(.ended)
+    builtIn!.emit(.recognized(.spread))
+    builtIn!.emit(.ended)
+    precondition(events == [.began, .recognized(.spread), .ended])
+    events = []
+    old.emit(.began)
+    old.connected = false
+    pluggedIn = false
+    input.refreshExternal()
+    precondition(old.stopped && !input.hasExternal && events == [.began, .ended])
+    pluggedIn = true
+    input.refreshExternal()
+    old.emit(.began)
+    old.emit(.recognized(.spread))
+    external!.emit(.began)
+    external!.emit(.recognized(.pinch))
+    external!.emit(.ended)
+    precondition(events == [.began, .ended, .began, .recognized(.pinch), .ended])
+    input.setExternal(false)
+    input.refreshExternal()
+    precondition(attempts == 4 && external!.stopped && !builtIn!.stopped)
+    input.stop()
+    precondition(builtIn!.stopped)
+
+    laptop = false
+    pluggedIn = false
+    precondition(TrackpadInput(includeExternal: false, connect: connect, action: { _ in }) == nil)
+    let desktop = TrackpadInput(includeExternal: true, connect: connect) { events.append($0) }!
+    precondition(!desktop.hasBuiltIn && !desktop.hasExternal)
+    pluggedIn = true
+    desktop.refreshExternal()
+    precondition(desktop.hasExternal)
+    events = []
+    external!.emit(.began)
+    external!.emit(.recognized(.spread))
+    external!.emit(.ended)
+    desktop.stop()
+    external!.emit(.began)
+    desktop.refreshExternal()
+    precondition(external!.stopped && !desktop.hasExternal && attempts == 6)
+    precondition(events == [.began, .recognized(.spread), .ended])
+    print("PASS opt-in, device filtering, dual input, disconnect, stale callbacks, reconnect and external-only Mac")
 }
