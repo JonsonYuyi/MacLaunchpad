@@ -1,0 +1,23 @@
+<?xml version="1.0" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>MacLaunchpad</title>
+        <sparkle:bundleIdentifier>io.github.jonsonyuyi.MacLaunchpad</sparkle:bundleIdentifier>
+        <item>
+            <title>0.2.15</title>
+            <pubDate>Thu, 31 Dec 2026 13:26:10 +0800</pubDate>
+            <sparkle:version>17</sparkle:version>
+            <sparkle:shortVersionString>0.2.15</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- Right-click empty space and choose **Update Policy**. By default MacLaunchpad checks daily and asks before downloading. You can turn checks off or install verified updates on quit.
+- 右键空白处，在「更新策略」中选择更新方式。默认每天在后台检查，下载前先询问。也可以关闭自动检查，或让应用在退出时安装已验证的更新。
+]]></description>
+            <enclosure url="https://github.com/JonsonYuyi/MacLaunchpad/releases/download/v0.2.15/MacLaunchpad-0.2.15-arm64.dmg" length="8983591" type="application/octet-stream" sparkle:edSignature="5+9XCUQ2VmLrUt/NOC1kzu1O7yWS24mqthrRnVS4lv6MVVB7ke1Q+1fZ3+H8pJ9JxuFk/bmMWvJWc4Ch5RlZAw=="></enclosure>
+        </item>
+    </channel>
+</rss><!-- sparkle-signatures:
+edSignature: 2DmjpyF+KajBREG2hyApNUKrWyxOqIBUj3HgM5Nitv6FjHnqscLGSpXsQ4+ufuFmQG6KC3ecUDWOgRY1KyszBQ==
+length: 1699
+-->

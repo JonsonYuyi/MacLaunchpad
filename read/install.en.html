@@ -16,15 +16,17 @@
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.75 14.25A9.15 9.15 0 0 1 9.75 3.25a9 9 0 1 0 11 11Z"/></svg>
 </button>
 </div></div></header>
-<article><h1>Installation and safety</h1><p>Download the <a href="guide.en.html#files">Mac installer</a> and its <a href="https://github.com/JonsonYuyi/MacLaunchpad/releases/download/v0.2.14/SHA256SUMS.txt" download>SHA256SUMS.txt</a> file.</p>
+<article><h1>Installation and safety</h1><p>Download the <a href="guide.en.html#files">Mac installer</a> and its <a href="https://github.com/JonsonYuyi/MacLaunchpad/releases/download/v0.2.15/SHA256SUMS.txt" download>SHA256SUMS.txt</a> file.</p>
 <h2>Before opening</h2>
 <p>The app is ad hoc signed. It has no Apple Developer ID signature and is not notarized by Apple. macOS may be unable to verify the developer or check the app for malicious software. Check the source of the download and the integrity of the file before you decide to open it.</p>
 <p>If the disk image is in Downloads, run these two lines in Terminal.</p>
 <pre><code>cd ~/Downloads
-shasum -a 256 MacLaunchpad-0.2.14-arm64.dmg</code></pre>
+shasum -a 256 MacLaunchpad-0.2.15-arm64.dmg</code></pre>
 <p>Compare all 64 hex digits with the .dmg entry in SHA256SUMS.txt from the same release. A match checks file consistency. It does not prove authorship or safety. Stop if the hash differs, the file is damaged, or macOS reports malware.</p>
 <h2>Install</h2>
 <ol><li>Open the disk image, drag MacLaunchpad.app onto Applications and eject the image.</li><li>Open MacLaunchpad from Applications. If macOS blocks it solely because the developer or notarization cannot be verified, proceed only if you trust the source and know the file hasn&#x27;t been altered. Go to System Settings → Privacy &amp; Security, scroll to MacLaunchpad, choose Open Anyway and confirm. Keep system protections enabled. If you are unsure, cancel. See Apple&#x27;s instructions at <a href="https://support.apple.com/en-us/102445">https://support.apple.com/en-us/102445</a></li><li>Drag the installed app from Applications to the Dock. On first run it tries to read the old Launchpad layout. If unavailable it builds a new grid from installed apps. To switch languages, right-click empty space and choose Language → English. Choose System Default to follow macOS again.</li><li>Press Esc to dismiss or ⌘Q to quit. Right-click empty space for layout import, export and optional four-finger gestures. Gestures start disabled. Keep layout backups private.</li></ol>
+<h2>Updates</h2>
+<p>If upgrading from 0.2.14 or earlier, quit with ⌘Q and replace the app manually once. By default, MacLaunchpad checks daily and asks before downloading when you open the launcher. Right-click empty space and choose Update Policy to disable checks or install updates on quit. Clicking empty space only hides the app. Sparkle verifies signatures.</p>
 <p>The accompanying -source.zip contains the matching source and build
 instructions in README.md. See LICENSE for the full terms.</p></article>
-<footer><a href="../index.en.html">‹ MacLaunchpad 0.2.14</a><a href="#top">Back to top ↑</a></footer></body></html>
+<footer><a href="../index.en.html">‹ MacLaunchpad 0.2.15</a><a href="#top">Back to top ↑</a></footer></body></html>

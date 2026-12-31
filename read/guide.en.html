@@ -38,10 +38,10 @@
 <p>These views use a sample catalog, generated icons and a synthetic background. On your Mac the app shows your installed apps and blurs your desktop picture when a static image is available.</p>
 <h2 id="files">Downloads</h2>
 <div class="downloads">
-<a class="installer" aria-describedby="mac-support" href="https://github.com/JonsonYuyi/MacLaunchpad/releases/download/v0.2.14/MacLaunchpad-0.2.14-arm64.dmg" download>
+<a class="installer" aria-describedby="mac-support" href="https://github.com/JonsonYuyi/MacLaunchpad/releases/download/v0.2.15/MacLaunchpad-0.2.15-arm64.dmg" download>
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
 Download for Mac (M-series) <small>DMG</small></a>
-<a href="https://github.com/JonsonYuyi/MacLaunchpad/releases/download/v0.2.14/MacLaunchpad-0.2.14-source.zip" download>
+<a href="https://github.com/JonsonYuyi/MacLaunchpad/releases/download/v0.2.15/MacLaunchpad-0.2.15-source.zip" download>
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
 Source code <small>ZIP</small></a>
 <a href="https://github.com/JonsonYuyi/MacLaunchpad" target="_blank" rel="noopener noreferrer" aria-label="View MacLaunchpad on GitHub (opens in a new tab)">
@@ -109,8 +109,17 @@ View on GitHub</a>
 <li><strong>Pinch to Open, Spread to Close</strong> handles both actions in the app. Use this option if you have already disabled the system Show Desktop gesture.</li>
 </ul>
 <p>The first mode briefly compares window IDs and positions to help restore windows moved by macOS. Timing varies with multiple displays and OS updates. If windows stay at the edges, use the system Show Desktop shortcut to restore them. Gestures use undocumented MultitouchSupport and CoreDockSendNotification interfaces, which may change. The Dock works independently.</p>
+<h2>Software updates</h2>
+<p>If you use 0.2.14 or earlier, quit with ⌘Q and manually install 0.2.15 or later once. Your layout and gesture preferences carry over.</p>
+<p>Right-click empty space in MacLaunchpad and choose <strong>Update Policy</strong>. Background checks run about once every 24 hours while the app is running.</p>
+<ul>
+<li><strong>Never Check</strong> turns off background checks. Choose <strong>Check for Updates…</strong> to check manually.</li>
+<li><strong>Automatically Check and Notify</strong> (default) asks the next time you open the launcher. Downloads start only after you agree.</li>
+<li><strong>Automatically Check and Install</strong> downloads and verifies updates in the background and installs on quit. Clicking empty space hides the launcher. Press ⌘Q to quit.</li>
+</ul>
+<p>MacLaunchpad checks GitHub Pages for release information and downloads packages from GitHub Releases. It verifies signatures on both the feed and the package. Changing the policy may still leave an already prepared update scheduled for installation on quit.</p>
 <h2>Local data</h2>
-<p>No account, telemetry or network updater. Touch samples and window positions are processed briefly in memory. Layouts are stored under <code>~/Library/Application Support/MacLaunchpad/</code>.</p>
+<p>No account or telemetry. Update checks never upload your app list, layout or gestures. Touch samples and window positions are processed briefly in memory. Layouts are stored under <code>~/Library/Application Support/MacLaunchpad/</code>.</p>
 <ul>
 <li><code>layout.json</code> holds the current layout. Choose <strong>Restore Initial Layout…</strong> to restore the initial snapshot in <code>original.json</code>.</li>
 <li><code>before-import.json</code> holds the last layout before replacement.</li>
@@ -122,8 +131,9 @@ View on GitHub</a>
 ./build.sh
 </code></pre>
 <p>The build produces <code>dist/MacLaunchpad.app</code>. The deployment target is macOS 15. Individual OS releases may behave differently. There is no Intel build, system App Store progress integration or native uninstall workflow. See <a href="development.html">development notes</a> for tests, demo images and packaging.</p>
+<p>The first build downloads and verifies the <a href="https://sparkle-project.org/">Sparkle</a> update framework. Before distributing a fork, configure your own feed and key as described in the <a href="development.html">development notes</a>.</p>
 <h2>License and credits</h2>
 <p><a href="license.html">GNU GPL version 3 only</a> (<code>GPL-3.0-only</code>). This project offers free downloads. Paid redistribution is allowed under the GPL, including the applicable source, notice and licensing requirements. See <a href="notice.html">NOTICE</a>.</p>
 <p>MacLaunchpad is an independent project unaffiliated with Apple. Interface references include <a href="https://github.com/zxing258974/Launchpad/tree/main/Sources/CMultitouch">Launchpad’s CMultitouch</a> and <a href="https://github.com/asmvik/yabai/blob/master/src/space_manager.c">yabai’s desktop command</a>. <a href="https://github.com/RoversX/LaunchNext">LaunchNext</a> informed interaction research. The app icon is <a href="icon.html">drawn in Swift</a>.</p>
 </article>
-<footer><a href="../index.en.html">‹ MacLaunchpad 0.2.14</a><a href="#top">Back to top ↑</a></footer></body></html>
+<footer><a href="../index.en.html">‹ MacLaunchpad 0.2.15</a><a href="#top">Back to top ↑</a></footer></body></html>
