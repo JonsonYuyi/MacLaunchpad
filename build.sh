@@ -12,7 +12,10 @@ plutil -lint Info.plist
 cp Info.plist "$app/Contents/Info.plist"
 cp LICENSE NOTICE.txt "$res/"
 ./Tools/localizations.sh "$res"
-xcrun swiftc -O -whole-module-optimization -target arm64-apple-macosx15.0 \
+. ./Tools/sparkle.sh
+prepare_sparkle
+embed_sparkle "$app/Contents"
+xcrun swiftc "${sparkle_flags[@]}" -O -whole-module-optimization -target arm64-apple-macosx15.0 \
   -module-cache-path "$cache" Sources/*.swift -o "$app/Contents/MacOS/MacLaunchpad"
 # Only transparent tiles go into the installed app. Keep the standalone plate for the web.
 xcrun swift -module-cache-path "$cache" Tools/Icon.swift "$work/Launchpad.iconset" dock

@@ -37,6 +37,12 @@
 "previewTerm" = "系统";
 "missingTitle" = "未找到“%@”";
 "missingDetail" = "原来的位置已保留。重新安装后可刷新列表，或右键隐藏此图标。";
+"checkForUpdates" = "检查更新…";
+"updatePolicy" = "更新策略";
+"updateNever" = "永不检查";
+"updateNotify" = "自动检查并提示";
+"updateAutomatic" = "自动检查并自动更新";
+"updateOnQuit" = "后台下载更新，退出 MacLaunchpad 时安装。";
 "gestures" = "四指手势";
 "off" = "关闭";
 "pinchOnly" = "捏合打开，保留显示桌面";

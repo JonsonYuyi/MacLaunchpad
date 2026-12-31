@@ -13,7 +13,10 @@ plutil -replace CFBundleName -string LaunchpadMotionTest "$plist"
 plutil -replace CFBundleDisplayName -string "启动台测试" "$plist"
 plutil -replace CFBundleExecutable -string MotionTest "$plist"
 plutil -remove CFBundleIconFile "$plist"
-xcrun swiftc -target arm64-apple-macosx15.0 -D MOTION_TEST -module-cache-path "${TMPDIR:-/tmp/}MacLaunchpad-Modules" Sources/*.swift Tests/MotionTest.swift Tests/FolderDragTests.swift -o "$bundle/Contents/MacOS/MotionTest"
+. ./Tools/sparkle.sh
+prepare_sparkle
+embed_sparkle "$bundle/Contents"
+xcrun swiftc "${sparkle_flags[@]}" -target arm64-apple-macosx15.0 -D MOTION_TEST -module-cache-path "${TMPDIR:-/tmp/}MacLaunchpad-Modules" Sources/*.swift Tests/MotionTest.swift Tests/FolderDragTests.swift -o "$bundle/Contents/MacOS/MotionTest"
 codesign --force -s - "$bundle"
 log="$(mktemp -d "$PWD/.build/motion.XXXXXX")/result.log"
 open -W --stdout "$log" --stderr "$log.err" "$bundle" --args "$@"

@@ -186,6 +186,10 @@ extension Board {
         menu.addItem(.separator())
         if let delegate = NSApp.delegate as? Delegate { menu.addItem(delegate.gestureMenu()) }
         menu.addItem(languageMenu())
+        if let delegate = NSApp.delegate as? Delegate {
+            menu.addItem(.separator())
+            delegate.updates.addItems(to: menu)
+        }
         return menu
     }
     @objc func toggleEditing() { setEditing(!editing) }

@@ -2,9 +2,9 @@
 
 [English README](../README.md) · [中文说明](../README.zh-CN.md)
 
-Use an Apple silicon Mac, a recent Swift compiler and macOS SDK from Apple’s Command Line Tools. No dependency download is required. Run from the project root. All scripts write build products into `.build/` or `dist/`.
+Use an Apple silicon Mac, a recent Swift compiler and macOS SDK from Apple’s Command Line Tools. Run from the project root. App builds fetch the [Sparkle 2.11.2 archive](https://github.com/sparkle-project/Sparkle/releases/tag/2.11.2) and verify its SHA-256 against `Tools/sparkle.sh`. For offline builds put `Sparkle-2.11.2.tar.xz` in `.build/Dependencies/` or point `MACLAUNCHPAD_DEPS` at the cache directory.
 
-在 Apple 芯片 Mac 上使用较新的 Swift 编译器和 macOS SDK。无需下载第三方依赖。在项目根目录执行下列脚本。
+在 Apple 芯片 Mac 上使用较新的 Swift 编译器和 macOS SDK。在项目根目录运行脚本。首次构建会下载 Sparkle 2.11.2 并校验 SHA-256。离线构建可将原始压缩包放在 `.build/Dependencies/`，或用 `MACLAUNCHPAD_DEPS` 指定缓存目录。
 
 | Command | Scope / 作用 |
 | :--- | :--- |
@@ -12,10 +12,20 @@ Use an Apple silicon Mac, a recent Swift compiler and macOS SDK from Apple’s C
 | `./build.sh` | Compile an arm64 app, draw its icon, include the GPL and apply an ad hoc signature. 编译、绘制图标、附带许可并本地签名 |
 | `./Tools/gallery.sh` | Test live language switching and regenerate both home screens, folder and search views with sample data. Requires a logged-in display. 测试语言切换，使用示例数据重新生成中英文首页、文件夹和搜索示例图，需有图形会话 |
 | `./Tools/package.sh` | Stage selected files, zip sources, run tests, build, create a read-only DMG with source and write SHA-256 sums. 生成源码包，再测试、编译和制作带源码的只读磁盘映像及校验文件。仅本地操作 |
+| `./Tools/test-updates.sh` | Test the three policies, manual checks, signed feed rejection and installation on quit with a disposable app, temporary key and loopback server. Requires Python 3 and a logged-in display. 用隔离应用、临时密钥和本机服务验证三档策略、手动检查、拒绝被改动的更新信息和退出安装。需 Python 3 和图形会话 |
+| `./Tools/sign-release.sh` | Maintainers only. Sign the reviewed local release and generate `dist/appcast.xml` without uploading. 维护者核对安装包后在本机签署更新清单，不会上传 |
 
 The release script writes the DMG, ZIP and `SHA256SUMS.txt` into `dist/`. It uses the version in `Info.plist`. Update the version, install instructions, changelog and matching release notes together. Check the PNGs and all included source files for personal data before distributing. Distribute the matching source with the binary. Build timestamps and local signatures may vary.
 
 打包结果在 `dist/`。更改版本时请同步更新 `Info.plist`、安装说明、更新记录与对应版本的发布说明。分发前复查截图和所有源码中的个人信息，二进制与对应源码一起提供。不同机器构建的签名、时间戳和校验值可能不同。
+
+## Signed updates · 更新签名
+
+1. Increase both version fields in `Info.plist` for each release. Sparkle compares `CFBundleVersion`. Run the tests and package the release. Review the DMG, source and checksums before signing. 每次发布递增两个版本号，测试、打包并核对文件后再签名。
+2. The signing tool uses the project key in the macOS Keychain under the account `io.github.jonsonyuyi.MacLaunchpad.updates`. Only its public key belongs in `SUPublicEDKey`. Keep the signing key safe and out of the repository, DMG and update site. A Sparkle signature is separate from Apple Developer ID and notarization. 签名私钥保存在钥匙串中，请妥善保管。仓库中只存公钥。更新签名与 Apple 开发者签名和公证相互独立。
+3. Publish the exact signed DMG, its source and checksums under the corresponding GitHub release tag (e.g. `v0.2.15`). Verify the download against the local checksum. Then publish the unmodified `dist/appcast.xml` at the root of the Pages site and verify the bytes at `SUFeedURL`. Repackaging requires signing again. 先发布并核验安装包，再将原样的签名清单放到官网根目录。重新打包后须重新签名。
+
+For a fork, change the bundle identifier, feed URL, public key, signing account and release URLs before distribution. See [Sparkle setup](https://sparkle-project.org/documentation/). 分支项目分发前请更换应用标识、更新源、公钥、签名账户和下载地址。
 
 ## Optional integration tests · 可选集成测试
 

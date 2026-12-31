@@ -1,5 +1,10 @@
 # MacLaunchpad · 更新记录
 
+## 0.2.15
+
+- Right-click empty space and choose **Update Policy**. By default MacLaunchpad checks daily and asks before downloading. You can turn checks off or install verified updates on quit.
+- 右键空白处，在「更新策略」中选择更新方式。默认每天在后台检查，下载前先询问。也可以关闭自动检查，或让应用在退出时安装已验证的更新。
+
 ## 0.2.14
 
 - Added **External Trackpad (Beta)** under **Four-Finger Gestures**. It is off by default, works independently of the built-in sensor and retries after disconnection.

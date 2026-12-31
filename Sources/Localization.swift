@@ -83,6 +83,12 @@ enum L10n: String, CaseIterable {
     case previewTerm
     case missingTitle
     case missingDetail
+    case checkForUpdates
+    case updatePolicy
+    case updateNever
+    case updateNotify
+    case updateAutomatic
+    case updateOnQuit
     case gestures
     case off
     case pinchOnly

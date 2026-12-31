@@ -8,10 +8,19 @@
     <key>CFBundleIconFile</key><string>Launchpad.icns</string>
     <key>CFBundleDevelopmentRegion</key><string>en</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>0.2.14</string>
-    <key>CFBundleVersion</key><string>16</string>
+    <key>CFBundleShortVersionString</key><string>0.2.15</string>
+    <key>CFBundleVersion</key><string>17</string>
     <key>LSMinimumSystemVersion</key><string>15.0</string>
     <key>NSHighResolutionCapable</key><true/>
     <key>NSPrincipalClass</key><string>NSApplication</string>
     <key>LSMultipleInstancesProhibited</key><true/>
+    <key>SUFeedURL</key><string>https://jonsonyuyi.github.io/MacLaunchpad/appcast.xml</string>
+    <key>SUPublicEDKey</key><string>wwfE3L0MU0Yf0wrW9qB3phGE0gYNcC8HH7dgvKRUKi0=</string>
+    <key>SUVerifyUpdateBeforeExtraction</key><true/>
+    <key>SURequireSignedFeed</key><true/>
+    <key>SURequireFeedBundleIdentifier</key><true/>
+    <key>SUEnableAutomaticChecks</key><true/>
+    <key>SUAutomaticallyUpdate</key><false/>
+    <key>SUScheduledCheckInterval</key><integer>86400</integer>
+    <key>SUEnableSystemProfiling</key><false/>
 </dict></plist>

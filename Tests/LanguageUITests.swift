@@ -26,7 +26,13 @@ import AppKit
         precondition(menu.item(withTitle: en ? "Export Layout…" : "导出布局…") != nil)
         precondition(menu.item(withTitle: en ? "Import Layout…" : "导入布局…") != nil)
         let gestures = menu.item(withTitle: en ? "Four-Finger Gestures" : "四指手势")?.submenu
-        precondition(gestures?.items.count == 3)
+        precondition(gestures?.item(withTitle: L10n.externalTrackpad.text) != nil)
+        let policies = menu.item(withTitle: en ? "Update Policy" : "更新策略")!.submenu!
+        precondition(policies.items.map(\.title) == (en ?
+            ["Never Check", "Automatically Check and Notify", "Automatically Check and Install"] :
+            ["永不检查", "自动检查并提示", "自动检查并自动更新"]))
+        precondition(policies.items.map(\.state) == [.off, .on, .off])
+        precondition(menu.item(withTitle: en ? "Check for Updates…" : "检查更新…")?.action != nil)
         precondition(gestures?.items[1].title == (en ? "Pinch to Open, Keep Show Desktop" : "捏合打开，保留显示桌面"))
         precondition(board.iconMenu(for: "0").item(withTitle: en ? "Hide Icon" : "隐藏图标") != nil)
         precondition(board.iconMenu(for: "studio").item(withTitle: en ? "Rename" : "重命名") != nil)

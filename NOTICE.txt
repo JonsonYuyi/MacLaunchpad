@@ -16,3 +16,7 @@ MacLaunchpad is an independent project. Apple does not sponsor or
 endorse it. The launcher icon is drawn by Tools/Icon.swift. The app
 displays icons from the applications installed on your own Mac.
 All third-party names and marks belong to their respective owners.
+
+Updates use Sparkle 2.11.2. Its license and third-party notices are in
+Contents/Resources/Sparkle-LICENSE.txt inside MacLaunchpad.app.
+Sparkle source https://github.com/sparkle-project/Sparkle/tree/2.11.2

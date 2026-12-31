@@ -37,6 +37,12 @@
 "previewTerm" = "System";
 "missingTitle" = "“%@” Couldn’t Be Found";
 "missingDetail" = "Your icon is still in place. Reinstall the app and choose Refresh Apps, or right-click the icon and choose Hide Icon.";
+"checkForUpdates" = "Check for Updates…";
+"updatePolicy" = "Update Policy";
+"updateNever" = "Never Check";
+"updateNotify" = "Automatically Check and Notify";
+"updateAutomatic" = "Automatically Check and Install";
+"updateOnQuit" = "Download updates in the background and install when MacLaunchpad quits.";
 "gestures" = "Four-Finger Gestures";
 "off" = "Off";
 "pinchOnly" = "Pinch to Open, Keep Show Desktop";

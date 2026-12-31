@@ -10,7 +10,10 @@ plutil -replace CFBundleIdentifier -string io.github.jonsonyuyi.MacLaunchpad.gal
 plutil -replace CFBundleExecutable -string Gallery "$bundle/Info.plist"
 plutil -remove CFBundleIconFile "$bundle/Info.plist"
 ./Tools/localizations.sh "$bundle/Resources"
-xcrun swiftc -D MOTION_TEST -D GALLERY -target arm64-apple-macosx15.0 \
+. ./Tools/sparkle.sh
+prepare_sparkle
+embed_sparkle "$bundle"
+xcrun swiftc "${sparkle_flags[@]}" -D MOTION_TEST -D GALLERY -target arm64-apple-macosx15.0 \
     -module-cache-path "${TMPDIR:-/tmp/}MacLaunchpad-Modules" \
     Sources/*.swift Tools/Gallery.swift Tests/LanguageUITests.swift -o "$bundle/MacOS/Gallery"
 "$bundle/MacOS/Gallery" -AppleLanguages '(zh-Hans)' zh-Hans

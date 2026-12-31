@@ -62,9 +62,21 @@ Four-finger gestures are off by default. Disable the conflicting Apps or Launchp
 
 The first mode briefly compares window IDs and positions to help restore windows moved by macOS. Timing varies with multiple displays and OS updates. If windows stay at the edges, use the system Show Desktop shortcut to restore them. Gestures use undocumented MultitouchSupport and CoreDockSendNotification interfaces, which may change. The Dock works independently.
 
+## Software updates
+
+If you use 0.2.14 or earlier, quit with ⌘Q and manually install 0.2.15 or later once. Your layout and gesture preferences carry over.
+
+Right-click empty space in MacLaunchpad and choose **Update Policy**. Background checks run about once every 24 hours while the app is running.
+
+- **Never Check** turns off background checks. Choose **Check for Updates…** to check manually.
+- **Automatically Check and Notify** (default) asks the next time you open the launcher. Downloads start only after you agree.
+- **Automatically Check and Install** downloads and verifies updates in the background and installs on quit. Clicking empty space hides the launcher. Press ⌘Q to quit.
+
+MacLaunchpad checks GitHub Pages for release information and downloads packages from GitHub Releases. It verifies signatures on both the feed and the package. Changing the policy may still leave an already prepared update scheduled for installation on quit.
+
 ## Local data
 
-No account, telemetry or network updater. Touch samples and window positions are processed briefly in memory. Layouts are stored under `~/Library/Application Support/MacLaunchpad/`.
+No account or telemetry. Update checks never upload your app list, layout or gestures. Touch samples and window positions are processed briefly in memory. Layouts are stored under `~/Library/Application Support/MacLaunchpad/`.
 
 - `layout.json` holds the current layout. Choose **Restore Initial Layout…** to restore the initial snapshot in `original.json`.
 - `before-import.json` holds the last layout before replacement.
@@ -80,6 +92,8 @@ On an Apple silicon Mac with Apple’s Command Line Tools installed, run these c
 ```
 
 The build produces `dist/MacLaunchpad.app`. The deployment target is macOS 15. Individual OS releases may behave differently. There is no Intel build, system App Store progress integration or native uninstall workflow. See [development notes](docs/DEVELOPMENT.md) for tests, demo images and packaging.
+
+The first build downloads and verifies the [Sparkle](https://sparkle-project.org/) update framework. Before distributing a fork, configure your own feed and key as described in the [development notes](docs/DEVELOPMENT.md).
 
 ## License and credits
 

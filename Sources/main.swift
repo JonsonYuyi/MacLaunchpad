@@ -31,6 +31,7 @@ final class Delegate: NSObject, NSApplicationDelegate {
     var savedOptions: NSApplication.PresentationOptions?
     var lastShow = TimeInterval.zero
     var preview: URL?
+    @MainActor lazy var updates = SoftwareUpdates()
     var gestureMode = GestureMode.off
     var externalTrackpad = false
     var trackpad: TrackpadInput?
@@ -86,6 +87,7 @@ final class Delegate: NSObject, NSApplicationDelegate {
             installMenu()
             show()
             restoreGestures()
+            updates.start()
             NotificationCenter.default.addObserver(self, selector: #selector(displayChanged),
                 name: NSApplication.didChangeScreenParametersNotification, object: nil)
             #endif
@@ -144,10 +146,16 @@ final class Delegate: NSObject, NSApplicationDelegate {
         window.makeFirstResponder(board)
         lastShow = ProcessInfo.processInfo.systemUptime
         animateVisibility(showing: true, reversing: reversing)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.28) { [weak self] in
-            guard let self, self.window.isVisible, !self.window.isDismissing, !self.board.editing, self.board.dragID == nil, !self.board.isInPanel else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.28) { [weak self, transitionID] in
+            guard let self, self.transitionID == transitionID, self.window.isVisible, !self.window.isDismissing,
+                  !self.board.editing, self.board.dragID == nil, !self.board.isInPanel else { return }
             #if !MOTION_TEST
             self.board.scanInBackground()
+            if NSApp.isActive, self.window.isKeyWindow, self.board.pressed == nil,
+               self.board.motion.offset == 0, CACurrentMediaTime() > self.board.slideEnds,
+               self.board.results == nil, self.board.folder == nil, NSApp.modalWindow == nil {
+                self.updates.showPendingReminder()
+            }
             #endif
         }
     }

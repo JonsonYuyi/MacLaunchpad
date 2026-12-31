@@ -4,6 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export COPYFILE_DISABLE=1
+. ./Tools/sparkle.sh
 version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Info.plist)"
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
 base="MacLaunchpad-$version"
@@ -19,7 +20,7 @@ mkdir -p "$src"/{Sources,Tests,Tools,docs/images,Resources/{en,zh-Hans}.lproj} "
 [[ -f "docs/RELEASE-$version.md" ]] || { echo "Missing release notes for $version" >&2; exit 1; }
 files=(.gitignore Info.plist LICENSE NOTICE.txt INSTALL.txt README.md README.zh-CN.md
   CHANGELOG.md build.sh test.sh test-motion.sh
-  Sources/*.swift Tests/*.swift Tools/{Icon,Gallery}.swift Tools/{gallery,package,localizations}.sh
+  Sources/*.swift Tests/*.swift Tests/UpdateServer.py Tools/{Icon,Gallery}.swift Tools/{gallery,package,localizations,sparkle,sign-release,test-updates}.sh
   Resources/{en,zh-Hans}.lproj/Localizable.strings
   docs/DEVELOPMENT.md docs/RELEASE-*.md docs/images/{home,home-en,folder,search}.png)
 for f in "${files[@]}"; do
